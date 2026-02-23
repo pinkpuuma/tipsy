@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="min-h-screen bg-[#eff1f5] dark:bg-[#11111b] flex items-center justify-center p-4 transition-colors duration-500">
+    <div class="w-full max-w-md">
+      
+      <div class="flex justify-end mb-4">
+        <button id="theme-toggle" type="button" class="bg-[#dce0e8] dark:bg-[#313244] p-3 rounded-2xl shadow-md active:scale-90 transition-all cursor-pointer">
+          <span class="dark:hidden text-xl">🌙</span> 
+          <span class="hidden dark:inline text-xl">☀️</span> 
+        </button>
+      </div>
+
+      <div class="text-center mb-8">
+        <h1 class="text-[#8839ef] dark:text-[#cba6f7] text-4xl font-black tracking-tight">Tipsy</h1>
+        <p class="text-[#6c7e96] dark:text-[#7f849c]">A simple tip calculator. Catppuccin themed.</p>
+      </div>
+
+      <form id="tip-form" class="bg-[#e6e9ef] dark:bg-[#1e1e2e]/80 backdrop-blur-md border border-[#ccd0da] dark:border-[#313244] p-8 rounded-3xl shadow-2xl flex flex-col gap-6">
+        
+        <div class="flex flex-col gap-2">
+          <label for="bill" class="text-[#1e66f5] dark:text-[#89b4fa] font-bold ml-2">Bill Amount</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#6c7086]">$</span>
+            <input type="number" step="0.01" id="bill" name="bill" placeholder="0.00" 
+              class="w-full bg-[#ccd0da] dark:bg-[#313244] text-[#4c4f69] dark:text-[#cdd6f4] placeholder-[#6c7e96] dark:placeholder-[#6c7086] rounded-2xl p-4 pl-8 outline-none ring-2 ring-transparent focus:ring-[#8839ef] dark:focus:ring-[#cba6f7] transition-all">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-[#1e66f5] dark:text-[#89b4fa] font-bold ml-2">Quick Select</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="tip-btn bg-[#ccd0da] dark:bg-[#313244] hover:bg-[#fab387] text-[#4c4f69] dark:text-[#cdd6f4] py-2 rounded-xl transition-all font-bold cursor-pointer" data-percent="15">15%</button>
+            <button type="button" class="tip-btn bg-[#ccd0da] dark:bg-[#313244] hover:bg-[#fab387] text-[#4c4f69] dark:text-[#cdd6f4] py-2 rounded-xl transition-all font-bold cursor-pointer" data-percent="18">18%</button>
+            <button type="button" class="tip-btn bg-[#ccd0da] dark:bg-[#313244] hover:bg-[#fab387] text-[#4c4f69] dark:text-[#cdd6f4] py-2 rounded-xl transition-all font-bold cursor-pointer" data-percent="20">20%</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="tip" class="text-[#1e66f5] dark:text-[#89b4fa] font-bold ml-2">Tip Percentage (%)</label>
+          <input type="number" id="tip" name="tip" placeholder="15" 
+            class="w-full bg-[#ccd0da] dark:bg-[#313244] text-[#4c4f69] dark:text-[#cdd6f4] rounded-2xl p-4 outline-none ring-2 ring-transparent focus:ring-[#8839ef] dark:focus:ring-[#cba6f7] transition-all">
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="split" class="text-[#1e66f5] dark:text-[#89b4fa] font-bold ml-2">Number of People</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#6c7086]"></span>
+            <input type="number" id="split" name="split" value="1" min="1"
+              class="w-full bg-[#ccd0da] dark:bg-[#313244] text-[#4c4f69] dark:text-[#cdd6f4] rounded-2xl p-4 outline-none ring-2 ring-transparent focus:ring-[#8839ef] dark:focus:ring-[#cba6f7] transition-all">
+          </div>
+        </div>
+
+        <p id="error-msg" class="text-[#d20f39] dark:text-[#f38ba8] text-center text-sm font-medium hidden animate-pulse">
+          ⚠️ Please enter valid values
+        </p>
+
+        <div class="flex gap-3">
+          <button type="submit" class="flex-[2] bg-[#8839ef] dark:bg-[#cba6f7] text-[#eff1f5] dark:text-[#11111b] font-bold py-4 rounded-2xl shadow-lg transition-all active:scale-95 cursor-pointer">
+            Calculate
+          </button>
+          <button type="button" id="reset-btn" class="flex-1 bg-[#ccd0da] dark:bg-[#313244] text-[#d20f39] dark:text-[#f38ba8] font-bold py-4 rounded-2xl transition-all cursor-pointer">
+            Reset
+          </button>
+        </div>
+
+        <div id="result" class="opacity-0 scale-95 transition-all duration-500 transform pointer-events-none mt-4 p-6 bg-[#dce0e8] dark:bg-[#181825] rounded-2xl border border-[#ccd0da] dark:border-[#313244]">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-[#6c7e96] dark:text-[#a6adc8]">Total Tip</span>
+            <span class="text-[#40a02b] dark:text-[#a6e3a1] font-mono text-xl font-bold">$<span id="tip-amount">0.00</span></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[#4c4f69] dark:text-[#cdd6f4]">Grand Total</span>
+            <span class="text-[#4c4f69] dark:text-[#cdd6f4] font-mono text-xl font-bold">$<span id="total-amount">0.00</span></span>
+          </div>
+          <div class="h-[1px] bg-[#ccd0da] dark:bg-[#313244] my-4"></div>
+          <div class="flex justify-between items-center">
+            <span class="text-[#4c4f69] dark:text-[#cdd6f4] text-lg font-bold">Each Person</span>
+            <span class="text-[#1e66f5] dark:text-[#89dceb] font-mono text-3xl font-black">$<span id="per-person">0.00</span></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/main.js';
+</script>
